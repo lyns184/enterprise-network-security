@@ -1,0 +1,1 @@
+alert tls any any -> 10.10.20.10 443 (msg:"LAB DMZ benign SNI marker"; flow:established,to_server; tls.sni; content:"marker.dmz.lab.test"; startswith; endswith; nocase; sid:1000001; rev:1;)
