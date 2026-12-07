@@ -1,0 +1,27 @@
+# Python caches and local runs
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+/output/
+/evidence/local/
+
+# Secrets and raw lab artifacts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.ovpn
+config.xml
+*.log
+*.pcap
+*.pcapng
+*.vmx
+*.vmdk
+*.vmem
+*.vmsn
+*.vmsd
+*.vmss
+*.iso

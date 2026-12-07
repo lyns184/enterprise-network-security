@@ -1,0 +1,18 @@
+zone,vmnet,subnet,device,address,default_gateway,state
+WAN,8,10.0.3.0/24,VMware NAT,10.0.3.1,,host-config-observed
+WAN,8,10.0.3.0/24,EXTERNAL-CLIENT,10.0.3.147,,verified-dhcp-lease
+MGMT,12,192.168.57.0/24,Windows host,192.168.57.1,,verified
+MGMT,12,192.168.57.0/24,HQ-pfSense,192.168.57.2,,verified
+MGMT,12,192.168.57.0/24,Wazuh,192.168.57.20,192.168.57.2,verified
+LAN,10,10.10.10.0/24,HQ-pfSense,10.10.10.1,,verified
+LAN,10,10.10.10.0/24,LAN-CLIENT,10.10.10.10,10.10.10.1,verified
+DMZ,11,10.10.20.0/24,HQ-pfSense,10.10.20.1,,verified
+DMZ,11,10.10.20.0/24,UBUNTU-DMZ,10.10.20.10,10.10.20.1,verified
+GUEST,13,10.10.50.0/24,HQ-pfSense,10.10.50.1,,verified
+GUEST,13,10.10.50.0/24,GUEST-CLIENT,10.10.50.10,10.10.50.1,verified
+BRANCH,14,10.20.10.0/24,Branch-pfSense,10.20.10.1,,verified
+BRANCH,14,10.20.10.0/24,BRANCH-CLIENT,10.20.10.10,10.20.10.1,verified
+LAN,10,10.10.10.0/24,WINDOWS-CLIENT,10.10.10.20,10.10.10.1,verified
+VPN,,10.10.40.0/24,OpenVPN client,10.10.40.2,,verified-session
+WAN,8,10.0.3.0/24,HQ-pfSense,10.0.3.143,10.0.3.1,observed-at-validation
+WAN,8,10.0.3.0/24,Branch-pfSense,10.0.3.144,,observed-at-validation
