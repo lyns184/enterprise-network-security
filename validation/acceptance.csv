@@ -1,0 +1,21 @@
+ID,status,source,destination,observed,observed_utc,evidence_path,limitations
+T01,PASS,Windows MGMT,HQ pfSense WebGUI,HTTP 200 from .57.1 to .57.2 and TCP443 pass tracker 1796575326,2026-12-07T07:51:48Z,evidence/host-mgmt.md,Validates access to login page
+T02,PASS,LAN-CLIENT,UBUNTU-DMZ via HQ,"HTTP 200, matching proxy/origin logs and HQ state",2026-12-06T17:22:56Z,evidence/dmz-live.md,LAN path only; passive sensor; no Wazuh ingestion evidence
+T03,PASS,GUEST-CLIENT,LAN-CLIENT,GUEST saw no reply and HQ logged the inbound em4 echo request as blocked,2026-12-07T04:33:46Z,evidence/segmentation.md,HQ clock used; LAN SSH refused during preflight
+T04,PASS,GUEST-CLIENT,UBUNTU-DMZ,Client connect failed and HQ logged a matching inbound em4 block,2026-12-07T04:33:50Z,evidence/segmentation.md,HQ clock used
+T05,PASS,GUEST-CLIENT,HQ resolver and approved Ubuntu mirror,DNS response and TCP handshake on source port 34696; HTTPS 200,2026-12-07T04:33:53Z,evidence/segmentation.md,HQ timestamp; one approved mirror
+T06,PASS,UBUNTU-DMZ,LAN-CLIENT:22,Source timeout and inbound em2 block tracker 1000000103,2026-12-06T17:46:39Z,evidence/segmentation.md,One TCP initiation
+T07,PASS,EXTERNAL-CLIENT,DMZ WAF via HQ WAN TCP 443,HTTP 200 with origin body; PF and Apache matched source port 46207 and case ID,2026-12-07T05:49:30Z,evidence/wan-dmz.md,One authorized source on VMnet8
+T08,PASS,EXTERNAL-CLIENT,HQ WAN TCP 22,Client exit 1; inbound block tracker 1000000103 on source port 46108,2026-12-07T05:40:09Z,evidence/wan-dmz.md,VMnet8 source only
+T09,PASS,LAN-CLIENT,Simulated WAN HTTPS,HTTP 200 body matched and port 43909 translated to 7283,2026-12-07T08:03:51Z,evidence/lan-egress.md,Temporary test rules removed
+T10,PASS,EXTERNAL-CLIENT,UDP1194 on HQ,HQ assigned 10.10.40.2 and client confirmed tun0,2026-12-07T09:28:17Z,evidence/remote-access.md,See evidence for clock offset and scope
+T11,PASS,EXTERNAL-CLIENT,DMZ HTTPS,HTTP 200 and origin marker from source port 44411,2026-12-07T09:28:17Z,evidence/remote-access.md,See evidence for clock offset and scope
+T12,PASS,EXTERNAL-CLIENT,Management Dashboard,Dashboard and HQ WebGUI timed out with matching inbound blocks on ovpns1 tracker 1796631675,2026-12-07T09:28:17Z,evidence/remote-access.md,See evidence for clock offset and scope
+T13,PASS,BRANCH-CLIENT,LAN-CLIENT,3/3 replies with six HQ LAN packets and target counters 2 to 5,2026-12-07T07:49:28Z,evidence/site-ipsec.md,Clock offsets documented
+T14,PASS,BRANCH-CLIENT,HQ management Dashboard,Client timeout matched Branch LAN block tracker 1796628795,2026-12-07T07:43:37Z,evidence/site-ipsec.md,Denial enforced on Branch LAN
+T15,PASS,LAN-CLIENT,UBUNTU-DMZ via HQ,Marker on TCP 51300 to 443 at .667874 and SID 1000001 at .672840,2026-12-06T17:22:56Z,evidence/dmz-live.md,Rule matches TLS SNI on the LAN path
+T16,PASS,EXTERNAL-CLIENT,HQ WAN TCP 22,HQ dropped the SYN on em0 before DMZ; no matching EVE alert in the checked window,2026-12-07T05:40:09Z,evidence/wan-dmz.md,Topology and alert lookup; no DMZ packet capture for this attempt
+T17,PASS,LAN-CLIENT,UBUNTU-DMZ via HQ,"HTTP 200, matching proxy/origin logs and HQ state",2026-12-06T17:22:56Z,evidence/dmz-live.md,LAN path only; passive sensor; no Wazuh ingestion evidence
+T18,PASS,LAN-CLIENT,UBUNTU-DMZ,Transaction 11df1c7e matched 911100 and HTTP 200,2026-12-06T17:24:12.980631Z,evidence/dmz-live.md,One request
+T19,PASS,EXTERNAL-CLIENT,HQ VPN authentication,Client and HQ recorded AUTH_FAILED,2026-12-07T09:28:17Z,evidence/remote-access.md,See evidence for clock offset and scope
+T20,PASS,Management workstation,DMZ SSH,Connected then timeout with matching rule log then connected after rollback,2026-12-07T09:37:54Z,evidence/firewall-rca.md,Transport-level probe
