@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PJ1-T01",
+    "source_vm": "MGMT-HOST",
+    "destination": "192.168.57.2",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "ALLOW"
+  },
+  {
+    "id": "PJ1-T02",
+    "source_vm": "LAN-CLIENT",
+    "destination": "10.10.20.10",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "ALLOW"
+  },
+  {
+    "id": "PJ1-T03",
+    "source_vm": "GUEST-CLIENT",
+    "destination": "10.10.10.10",
+    "protocol": "tcp",
+    "port": 22,
+    "expected": "DENY",
+    "matching_log_ref": "pfsense-guest-rule-id"
+  },
+  {
+    "id": "PJ1-T04",
+    "source_vm": "GUEST-CLIENT",
+    "destination": "10.10.20.10",
+    "protocol": "tcp",
+    "port": 443,
+    "expected": "DENY",
+    "matching_log_ref": "pfsense-guest-rule-id"
+  },
+  {
+    "id": "PJ1-T06",
+    "source_vm": "UBUNTU-DMZ",
+    "destination": "10.10.10.10",
+    "protocol": "tcp",
+    "port": 8443,
+    "expected": "DENY",
+    "matching_log_ref": "pfsense-dmz-rule-id"
+  }
+]

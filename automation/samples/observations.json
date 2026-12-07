@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PJ1-T02",
+    "source_vm": "LAN-CLIENT",
+    "destination": "10.10.20.10",
+    "protocol": "tcp",
+    "port": 443,
+    "source_ip": "10.10.10.10",
+    "timestamp": "2026-12-06T09:00:00Z",
+    "outcome": "REACHABLE",
+    "evidence_path": "synthetic/lan-https.txt"
+  },
+  {
+    "id": "PJ1-T03",
+    "source_vm": "GUEST-CLIENT",
+    "destination": "10.10.10.10",
+    "protocol": "tcp",
+    "port": 22,
+    "source_ip": "10.10.50.10",
+    "timestamp": "2026-12-06T09:01:00Z",
+    "outcome": "TIMEOUT",
+    "evidence_path": "synthetic/guest-ssh.txt"
+  },
+  {
+    "id": "PJ1-T04",
+    "source_vm": "GUEST-CLIENT",
+    "destination": "10.10.20.10",
+    "protocol": "tcp",
+    "port": 443,
+    "source_ip": "10.10.50.10",
+    "timestamp": "2026-12-06T09:02:00Z",
+    "outcome": "TIMEOUT",
+    "evidence_path": "synthetic/guest-https.txt"
+  },
+  {
+    "id": "PJ1-T06",
+    "source_vm": "UBUNTU-DMZ",
+    "destination": "10.10.10.10",
+    "protocol": "tcp",
+    "port": 8443,
+    "source_ip": "10.10.20.10",
+    "timestamp": "2026-12-06T09:03:00Z",
+    "outcome": "REACHABLE",
+    "evidence_path": "synthetic/dmz-to-lan.txt"
+  }
+]

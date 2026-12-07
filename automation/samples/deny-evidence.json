@@ -1,0 +1,15 @@
+[
+  {
+    "id": "PJ1-T03",
+    "source_vm": "GUEST-CLIENT",
+    "destination": "10.10.10.10",
+    "protocol": "tcp",
+    "port": 22,
+    "source_ip": "10.10.50.10",
+    "timestamp": "2026-12-06T09:01:02Z",
+    "kind": "FIREWALL_LOG",
+    "action": "DENY",
+    "ref": "pfsense-guest-rule-id",
+    "evidence_path": "synthetic/guest-block.txt"
+  }
+]
