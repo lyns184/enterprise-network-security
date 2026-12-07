@@ -1,0 +1,12 @@
+source,destination,service,decision,evidence
+Management host,HQ management interface,TCP 443,allow,evidence/host-mgmt.md
+Guest,Protected DMZ service,TCP 443,block,evidence/segmentation.md
+Guest,Approved mirror,TCP 443,allow,evidence/segmentation.md
+LAN endpoint,Simulated WAN,TCP 443 with source NAT,allow,evidence/lan-egress.md
+Selected WAN client,HQ WAN forwarded to DMZ Apache,TCP 443 with destination NAT,allow,evidence/wan-dmz.md
+WAN client,HQ WAN,TCP 22,block,evidence/wan-dmz.md
+Selected WAN client,HQ OpenVPN,UDP 1194,allow,evidence/remote-access.md
+OpenVPN client,DMZ Apache,TCP 443,allow,evidence/remote-access.md
+OpenVPN client,HQ WebGUI and SIEM Dashboard,TCP 443,block,evidence/remote-access.md
+Branch client,HQ LAN test endpoint,ICMP echo via IPsec,allow,evidence/site-ipsec.md
+Branch client,HQ management Dashboard,TCP 443,block at Branch LAN ingress,evidence/site-ipsec.md
